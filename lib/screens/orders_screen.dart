@@ -17,9 +17,9 @@ class OrdersScreen extends StatefulWidget {
 class _OrdersScreenState extends State<OrdersScreen> {
   // Urutan = urutan chip. null = semua status.
   static const _statuses = <(String?, String)>[
-    (null, 'Semua'),
-    ('pending_payment', 'Menunggu bayar'),
-    ('paid', 'Lunas'),
+    (null, 'All'),
+    ('pending_payment', 'Awaiting payment'),
+    ('paid', 'Paid'),
     ('completed', 'Selesai'),
     ('cancelled', 'Dibatalkan'),
     ('expired', 'Kedaluwarsa'),
@@ -62,7 +62,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
   /// Tombol "semua/tanggal + perlu refund" ditaruh di atas daftar.
   Widget _extraFilters(BuildContext context) {
     final rangeLabel = _range == null
-        ? 'Semua tanggal'
+        ? 'All dates'
         : '${Fmt.date(_range!.start.toIso8601String())} - ${Fmt.date(_range!.end.toIso8601String())}';
     return Wrap(
       spacing: 8,
@@ -82,7 +82,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           deleteIcon: const Icon(Icons.close_rounded, size: 16),
         ),
         FilterChip(
-          label: const Text('Perlu refund'),
+          label: const Text('Needs refund'),
           selected: _needsRefund,
           onSelected: (v) => setState(() {
             _needsRefund = v;
@@ -100,10 +100,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
         .$2;
 
     return AppListPageView(
-      title: 'Pesanan',
-      subtitle: 'Transaksi tiket dan sewa kolam',
+      title: 'Orders',
+      subtitle: 'Ticket and pool rental transactions',
       searchController: _search,
-      searchHint: 'Cari kode, item, atau email',
+      searchHint: 'Search code, item, or email',
       onSearchChanged: (v) => setState(() {
         _applied = v.trim();
         _version++;
@@ -125,8 +125,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
           from: _range?.start,
           to: _range?.end,
         ),
-        emptyTitle: 'Tidak ada pesanan',
-        emptyMessage: 'Coba ubah kata kunci, status, atau rentang tanggal.',
+        emptyTitle: 'No orders',
+        emptyMessage: 'Try changing the keyword, status, or date range.',
         emptyIcon: Icons.receipt_long_outlined,
         itemBuilder: (context, o) {
           final qty = o.quantity > 1 ? ' × ${o.quantity}' : '';
@@ -138,7 +138,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   '${Fmt.dateTime(o.createdAt)}',
               trailing: Fmt.rupiah(o.totalAmount),
               badge: o.needsRefund
-                  ? 'Perlu refund'
+                  ? 'Needs refund'
                   : statusLabel(o.status),
               badgeType: o.needsRefund
                   ? AppStatusType.danger

@@ -95,31 +95,31 @@ class _TicketsTabState extends State<TicketsTab> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filtered;
-    final categoryOptions = ['Semua', ..._categories.map((c) => c.name)];
+    final categoryOptions = ['All', ..._categories.map((c) => c.name)];
 
     return AppCatalogView(
-      title: 'Tiket',
-      subtitle: 'Produk tiket yang dijual',
+      title: 'Tickets',
+      subtitle: 'Ticket products on sale',
       isLoading: _loading,
       errorMessage: _error,
       onRetry: _load,
       onRefresh: _load,
-      searchHint: 'Cari tiket...',
+      searchHint: 'Search tickets...',
       onSearchChanged: (v) {
         _search = v.trim();
         _load();
       },
       categories: categoryOptions,
-      selectedCategory: _selectedCategory == null ? 'Semua' : null,
+      selectedCategory: _selectedCategory == null ? 'All' : null,
       onCategorySelected: (label) {
         setState(() {
-          _selectedCategory = label == 'Semua'
+          _selectedCategory = label == 'All'
               ? null
               : _categories.firstWhere((c) => c.name == label).id;
         });
       },
       onAdd: () => _edit(null),
-      addLabel: 'Tambah tiket',
+      addLabel: 'Add ticket',
       products: [
         for (final t in filtered)
           AppProductData(
@@ -130,8 +130,8 @@ class _TicketsTabState extends State<TicketsTab> {
                 .map((c) => c.name)
                 .firstOrNull,
             stockLabel: t.inactive
-                ? 'Nonaktif'
-                : (t.stock <= 0 ? 'Habis' : 'Stok ${t.stock}'),
+                ? 'Inactive'
+                : (t.stock <= 0 ? 'Sold out' : 'Stock ${t.stock}'),
             stockType: t.inactive ? AppStatusType.neutral : _stockType(t),
             imageUrl: t.imageUrl,
             onTap: () => _edit(t),
@@ -248,13 +248,13 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     if (_categoryId == null) {
-      showMsg(context, 'Pilih kategori tiket dulu', error: true);
+      showMsg(context, 'Choose a ticket category first', error: true);
       return;
     }
     if (_until.compareTo(_from) < 0) {
       showMsg(
         context,
-        'Berlaku sampai tidak boleh lebih awal dari berlaku mulai',
+        'Valid until cannot be earlier than valid from',
         error: true,
       );
       return;
@@ -289,7 +289,7 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.item == null ? 'Tambah tiket' : 'Ubah tiket'),
+        title: Text(widget.item == null ? 'Add ticket' : 'Edit ticket'),
       ),
       body: Form(
         key: _form,
@@ -304,7 +304,7 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
               DropdownButtonFormField<String>(
                 initialValue: _categoryId,
                 decoration: const InputDecoration(
-                  labelText: 'Kategori (tipe tiket)',
+                  labelText: 'Category (ticket type)',
                 ),
                 items: [
                   for (final c in _categories)
@@ -315,15 +315,15 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
             const SizedBox(height: 16),
             AppTextField(
               controller: _name,
-              label: 'Nama tiket',
+              label: 'Ticket name',
               validator: (v) => (v ?? '').trim().length < 2
-                  ? 'Nama minimal 2 karakter'
+                  ? 'Name must be at least 2 characters'
                   : null,
             ),
             const SizedBox(height: 16),
             AppTextField(
               controller: _desc,
-              label: 'Deskripsi (opsional)',
+              label: 'Description (optional)',
               maxLines: 2,
             ),
             const SizedBox(height: 16),
@@ -332,13 +332,13 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
                 Expanded(
                   child: AppTextField(
                     controller: _price,
-                    label: 'Harga (Rp)',
+                    label: 'Price (Rp)',
                     keyboardType: TextInputType.number,
                     validator: (v) {
                       final n = double.tryParse(
                         (v ?? '').trim().replaceAll(',', '.'),
                       );
-                      return n == null || n < 0 ? 'Harga tidak valid' : null;
+                      return n == null || n < 0 ? 'Invalid price' : null;
                     },
                   ),
                 ),
@@ -346,11 +346,11 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
                 Expanded(
                   child: AppTextField(
                     controller: _stock,
-                    label: 'Stok',
+                    label: 'Stock',
                     keyboardType: TextInputType.number,
                     validator: (v) {
                       final n = int.tryParse((v ?? '').trim());
-                      return n == null || n < 0 ? 'Stok tidak valid' : null;
+                      return n == null || n < 0 ? 'Invalid stock' : null;
                     },
                   ),
                 ),
@@ -401,7 +401,7 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
                   child: AppButton(
                     label: _uploading
                         ? 'Mengunggah...'
-                        : (_imageUrl.isEmpty ? 'Pilih gambar' : 'Ganti gambar'),
+                        : (_imageUrl.isEmpty ? 'Choose image' : 'Change image'),
                     icon: Icons.image_outlined,
                     variant: AppButtonVariant.secondary,
                     isLoading: _uploading,
@@ -412,7 +412,7 @@ class _TicketFormScreenState extends State<TicketFormScreen> {
             ),
             const SizedBox(height: 28),
             AppButton(
-              label: 'Simpan',
+              label: 'Save',
               icon: Icons.check_rounded,
               isLoading: _saving,
               onPressed: (_saving || _uploading) ? null : _save,

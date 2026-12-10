@@ -15,13 +15,13 @@ class PaymentsScreen extends StatefulWidget {
 
 class _PaymentsScreenState extends State<PaymentsScreen> {
   static const _statuses = <(String?, String)>[
-    (null, 'Semua'),
-    ('paid', 'Lunas'),
-    ('pending', 'Menunggu'),
-    ('failed', 'Gagal'),
+    (null, 'All'),
+    ('paid', 'Paid'),
+    ('pending', 'Pending'),
+    ('failed', 'Failed'),
     ('expired', 'Kedaluwarsa'),
     ('refunded', 'Refund'),
-    ('paid_unfulfilled', 'Gagal dipenuhi'),
+    ('paid_unfulfilled', 'Failed to fulfil'),
   ];
 
   String? _status;
@@ -40,7 +40,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
 
   Widget _rangeChip(BuildContext context) {
     final label = _range == null
-        ? 'Semua tanggal'
+        ? 'All dates'
         : '${Fmt.date(_range!.start.toIso8601String())} - ${Fmt.date(_range!.end.toIso8601String())}';
     return Align(
       alignment: Alignment.centerLeft,
@@ -67,8 +67,8 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         .$2;
 
     return AppListPageView(
-      title: 'Pembayaran',
-      subtitle: 'Riwayat pembayaran pesanan',
+      title: 'Payments',
+      subtitle: 'Order payment history',
       topExtra: _rangeChip(context),
       filters: [for (final s in _statuses) s.$2],
       selectedFilter: selectedLabel,
@@ -84,8 +84,8 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           from: _range?.start,
           to: _range?.end,
         ),
-        emptyTitle: 'Tidak ada pembayaran',
-        emptyMessage: 'Coba ubah status atau rentang tanggal.',
+        emptyTitle: 'No payments',
+        emptyMessage: 'Try changing the status or date range.',
         emptyIcon: Icons.payments_outlined,
         itemBuilder: (context, p) {
           final paid = p.paidAt.isEmpty ? p.createdAt : p.paidAt;

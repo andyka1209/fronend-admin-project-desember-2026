@@ -36,7 +36,7 @@ class _AdminAppState extends State<AdminApp> {
     AuthService.clearSession().then((_) {
       navigatorKey.currentState?.pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => const LoginScreen(message: 'Sesi berakhir. Silakan login kembali.'),
+          builder: (_) => const LoginScreen(message: 'Session ended. Please sign in again.'),
         ),
         (_) => false,
       );

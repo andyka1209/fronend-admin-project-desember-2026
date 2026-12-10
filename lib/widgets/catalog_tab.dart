@@ -52,7 +52,7 @@ class _CatalogTabState<T> extends State<CatalogTab<T>> {
               textInputAction: TextInputAction.search,
               onSubmitted: (v) => setState(() { _applied = v.trim(); _version++; }),
               decoration: const InputDecoration(
-                hintText: 'Cari...',
+                hintText: 'Search...',
                 prefixIcon: Icon(Icons.search),
                 isDense: true,
               ),
@@ -63,7 +63,7 @@ class _CatalogTabState<T> extends State<CatalogTab<T>> {
               key: ValueKey('$_applied|$_version'),
               fetch: (p) => widget.fetch(p, _applied),
               itemBuilder: (c, item) => widget.tileBuilder(c, item, _reload),
-              emptyText: 'Belum ada data',
+              emptyText: 'No data yet',
             ),
           ),
         ],

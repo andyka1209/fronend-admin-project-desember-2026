@@ -21,7 +21,7 @@ class AppListPageView extends StatelessWidget {
     this.topExtra,
     this.searchController,
     this.onSearchChanged,
-    this.searchHint = 'Cari...',
+    this.searchHint = 'Search...',
     this.filters = const [],
     this.selectedFilter,
     this.onFilterSelected,
@@ -31,8 +31,8 @@ class AppListPageView extends StatelessWidget {
     this.onRetry,
     this.onRefresh,
     this.onAdd,
-    this.addLabel = 'Tambah',
-    this.emptyTitle = 'Belum ada data',
+    this.addLabel = 'Add',
+    this.emptyTitle = 'No data yet',
     this.emptyMessage,
   });
 
@@ -287,7 +287,7 @@ class AppDetailView extends StatelessWidget {
           if (s.info.isEmpty && s.rows.isEmpty)
             sliverBox(
               Text(
-                s.emptyMessage ?? 'Belum ada data.',
+                s.emptyMessage ?? 'No data yet.',
                 style: const TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,

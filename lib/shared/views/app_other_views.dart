@@ -57,7 +57,7 @@ class AppScheduleDay {
 class AppScheduleView extends StatelessWidget {
   const AppScheduleView({
     super.key,
-    this.title = 'Jadwal',
+    this.title = 'Schedules',
     this.subtitle,
     required this.days,
     this.filters = const [],
@@ -65,7 +65,7 @@ class AppScheduleView extends StatelessWidget {
     this.onFilterSelected,
     this.headerAction,
     this.onAdd,
-    this.addLabel = 'Tambah jadwal',
+    this.addLabel = 'Add schedule',
     this.isLoading = false,
     this.errorMessage,
     this.onRetry,
@@ -92,7 +92,7 @@ class AppScheduleView extends StatelessWidget {
     if (isLoading || errorMessage != null) {
       body = _loadingOrError(isLoading, errorMessage, onRetry);
     } else if (days.isEmpty) {
-      body = [sliverBox(const AppEmptyState(title: 'Belum ada jadwal'))];
+      body = [sliverBox(const AppEmptyState(title: 'No schedules yet'))];
     } else {
       body = [
         SliverList.separated(
@@ -261,7 +261,7 @@ class _EntryRow extends StatelessWidget {
 class AppReportView extends StatelessWidget {
   const AppReportView({
     super.key,
-    this.title = 'Laporan',
+    this.title = 'Reports',
     this.subtitle,
     this.periods = const [],
     this.selectedPeriod,
@@ -340,7 +340,7 @@ class AppReportView extends StatelessWidget {
         ],
         if (breakdown.isNotEmpty) ...[
           sliverGap(24),
-          sliverBox(AppSectionHeader(title: breakdownTitle ?? 'Rincian')),
+          sliverBox(AppSectionHeader(title: breakdownTitle ?? 'Breakdown')),
           sliverGap(12),
           sliverBox(AppRowList(rows: breakdown)),
         ],
@@ -398,12 +398,12 @@ class AppAuditLogView extends StatelessWidget {
   const AppAuditLogView({
     super.key,
     this.title = 'Audit Log',
-    this.subtitle = 'Riwayat aktivitas sistem',
+    this.subtitle = 'System activity history',
     required this.items,
     this.bodySliver,
     this.searchController,
     this.onSearchChanged,
-    this.searchHint = 'Cari aktivitas...',
+    this.searchHint = 'Search activity...',
     this.filters = const [],
     this.selectedFilter,
     this.onFilterSelected,
@@ -446,7 +446,7 @@ class AppAuditLogView extends StatelessWidget {
       body = [
         sliverBox(
           const AppEmptyState(
-            title: 'Belum ada aktivitas',
+            title: 'No activity yet',
             icon: Icons.history_rounded,
           ),
         ),

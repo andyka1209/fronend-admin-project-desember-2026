@@ -76,21 +76,21 @@ class _CategoriesTabState extends State<CategoriesTab> {
   Widget build(BuildContext context) {
     final items = _items ?? const <CategoryItem>[];
     return AppCategoriesView(
-      title: 'Kategori',
-      subtitle: 'Kelompok tiket dan jadwal',
+      title: 'Categories',
+      subtitle: 'Groups for tickets and schedules',
       isLoading: _loading,
       errorMessage: _error,
       onRetry: _load,
       onRefresh: _load,
       onAdd: () => _edit(null),
-      addLabel: 'Tambah kategori',
+      addLabel: 'Add category',
       categories: [
         for (final c in items)
           AppCategoryData(
             name: c.name,
             caption:
-                '${c.slug} • ${c.type == 'ticket' ? 'Tiket' : 'Jadwal / sewa'}'
-                '${c.inactive ? ' • Nonaktif' : ''}',
+                '${c.slug} • ${c.type == 'ticket' ? 'Ticket' : 'Schedule / rental'}'
+                '${c.inactive ? ' • Inactive' : ''}',
             icon: c.type == 'ticket'
                 ? Icons.confirmation_number_outlined
                 : Icons.event_available_outlined,
@@ -123,14 +123,14 @@ class CategoryItemMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
-      tooltip: 'Aksi',
+      tooltip: 'Actions',
       icon: const Icon(Icons.more_vert_rounded, size: 20),
       onSelected: (v) => v == 'edit' ? onEdit() : onToggle(),
       itemBuilder: (_) => [
-        const PopupMenuItem(value: 'edit', child: Text('Ubah')),
+        const PopupMenuItem(value: 'edit', child: Text('Edit')),
         PopupMenuItem(
           value: 'toggle',
-          child: Text(inactive ? 'Pulihkan' : 'Hapus'),
+          child: Text(inactive ? 'Restore' : 'Delete'),
         ),
       ],
     );
@@ -196,7 +196,7 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.item == null ? 'Tambah kategori' : 'Ubah kategori'),
+        title: Text(widget.item == null ? 'Add category' : 'Edit category'),
       ),
       body: Form(
         key: _form,
@@ -205,33 +205,33 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
           children: [
             AppTextField(
               controller: _name,
-              label: 'Nama',
+              label: 'Name',
               validator: (v) => (v ?? '').trim().length < 2
-                  ? 'Nama minimal 2 karakter'
+                  ? 'Name must be at least 2 characters'
                   : null,
             ),
             const SizedBox(height: 16),
             AppTextField(
               controller: _slug,
               label: 'Slug',
-              hint: 'Kosongkan untuk otomatis dari nama',
+              hint: 'Leave empty to auto-generate from name',
               validator: (v) {
                 final t = (v ?? '').trim();
                 if (t.isEmpty) return null;
                 return RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$').hasMatch(t)
                     ? null
-                    : 'Huruf kecil, angka, dan tanda hubung';
+                    : 'Lowercase letters, numbers, and hyphens';
               },
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               initialValue: _type,
-              decoration: const InputDecoration(labelText: 'Tipe'),
+              decoration: const InputDecoration(labelText: 'Type'),
               items: const [
-                DropdownMenuItem(value: 'ticket', child: Text('Tiket')),
+                DropdownMenuItem(value: 'ticket', child: Text('Ticket')),
                 DropdownMenuItem(
                   value: 'schedule',
-                  child: Text('Jadwal / sewa kolam'),
+                  child: Text('Schedule / pool rental'),
                 ),
               ],
               onChanged: (v) => setState(() => _type = v ?? 'ticket'),
@@ -239,12 +239,12 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
             const SizedBox(height: 16),
             AppTextField(
               controller: _desc,
-              label: 'Deskripsi (opsional)',
+              label: 'Description (optional)',
               maxLines: 3,
             ),
             const SizedBox(height: 28),
             AppButton(
-              label: 'Simpan',
+              label: 'Save',
               icon: Icons.check_rounded,
               isLoading: _saving,
               onPressed: _saving ? null : _save,

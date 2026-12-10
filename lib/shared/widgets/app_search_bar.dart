@@ -10,7 +10,7 @@ class AppSearchBar extends StatefulWidget {
   const AppSearchBar({
     super.key,
     this.controller,
-    this.hint = 'Cari...',
+    this.hint = 'Search...',
     this.onChanged,
     this.debounce = const Duration(milliseconds: 350),
   });

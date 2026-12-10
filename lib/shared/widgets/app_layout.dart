@@ -146,7 +146,7 @@ class AppPage extends StatelessWidget {
                         child: Center(
                           child: AppRoundButton(
                             icon: Icons.arrow_back_rounded,
-                            tooltip: 'Kembali',
+                            tooltip: 'Back',
                             onPressed: () => Navigator.maybePop(context),
                           ),
                         ),

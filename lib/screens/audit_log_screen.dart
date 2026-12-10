@@ -54,7 +54,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
 
   Widget _filters(BuildContext context) {
     final rangeLabel = _range == null
-        ? 'Semua tanggal'
+        ? 'All dates'
         : '${Fmt.date(_range!.start.toIso8601String())} - ${Fmt.date(_range!.end.toIso8601String())}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,7 +65,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
               child: AppTextField(
                 controller: _entity,
                 label: 'Entity',
-                hint: 'Mis. orders',
+                hint: 'e.g. orders',
                 prefixIcon: Icons.folder_outlined,
               ),
             ),
@@ -74,7 +74,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
               child: AppTextField(
                 controller: _action,
                 label: 'Action',
-                hint: 'Mis. order.cancel',
+                hint: 'e.g. order.cancel',
                 prefixIcon: Icons.bolt_outlined,
               ),
             ),
@@ -105,7 +105,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
                 minimumSize: const Size(96, 40),
                 padding: const EdgeInsets.symmetric(horizontal: 20),
               ),
-              child: const Text('Terapkan'),
+              child: const Text('Apply'),
             ),
           ],
         ),
@@ -117,7 +117,7 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
   Widget build(BuildContext context) {
     return AppAuditLogView(
       title: 'Audit log',
-      subtitle: 'Riwayat aktivitas sistem',
+      subtitle: 'System activity history',
       header: _filters(context),
       items: const [], // daftar asli dimuat lewat bodySliver
       bodySliver: AppPagedSliver<AuditLog>(
@@ -129,8 +129,8 @@ class _AuditLogScreenState extends State<AuditLogScreen> {
           from: _range?.start,
           to: _range?.end,
         ),
-        emptyTitle: 'Belum ada aktivitas',
-        emptyMessage: 'Coba ubah entity, action, atau rentang tanggal.',
+        emptyTitle: 'No activity yet',
+        emptyMessage: 'Try changing the entity, action, or date range.',
         emptyIcon: Icons.history_rounded,
         gridMaxExtent: 560,
         gridMainExtent: 132,

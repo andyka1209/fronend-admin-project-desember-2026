@@ -21,12 +21,12 @@ class AuthService {
     final userJson = map['user'];
     final token = map['accessToken'];
     if (userJson is! Map<String, dynamic> || token is! String || token.isEmpty) {
-      throw const ApiException(code: 'INVALID_RESPONSE', message: 'Respons server tidak sesuai.');
+      throw const ApiException(code: 'INVALID_RESPONSE', message: 'Unexpected server response.');
     }
     final user = AdminUser.fromJson(userJson);
     if (!user.isAdmin) {
       await ApiService.clearToken();
-      throw const ApiException(code: 'NOT_ADMIN', message: 'Akun ini bukan admin', statusCode: 403);
+      throw const ApiException(code: 'NOT_ADMIN', message: 'This account is not an admin', statusCode: 403);
     }
     await ApiService.saveToken(token);
     final prefs = await SharedPreferences.getInstance();

@@ -3,13 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import '../config/app_theme.dart';
 import '../services/api_service.dart';
 import '../services/catalog_service.dart';
+import '../shared/widgets/app_states.dart';
 
 // Mengambil pesan yang pas ditampilkan dari error apa pun.
 String errText(Object e) {
   if (e is ApiException) {
     return e.fieldErrors.isNotEmpty ? e.fieldErrors.values.first : e.message;
   }
-  return 'Terjadi kesalahan. Coba lagi.';
+  return 'Something went wrong. Please try again.';
 }
 
 void showMsg(BuildContext context, String text, {bool error = false}) {
@@ -19,127 +20,43 @@ void showMsg(BuildContext context, String text, {bool error = false}) {
 }
 
 const _labels = {
-  'pending_payment': 'Menunggu bayar',
-  'paid': 'Lunas',
-  'completed': 'Selesai',
-  'cancelled': 'Dibatalkan',
-  'expired': 'Kedaluwarsa',
-  'refunded': 'Refund',
-  'requested': 'Diajukan',
-  'approved': 'Disetujui',
-  'rejected': 'Ditolak',
-  'active': 'Aktif',
-  'inactive': 'Nonaktif',
-  'suspended': 'Ditangguhkan',
-  'used': 'Dipakai',
-  'failed': 'Gagal',
-  'pending': 'Menunggu',
-  'paid_unfulfilled': 'Lunas, gagal dipenuhi',
+  'pending_payment': 'Awaiting payment',
+  'paid': 'Paid',
+  'completed': 'Completed',
+  'cancelled': 'Cancelled',
+  'expired': 'Expired',
+  'refunded': 'Refunded',
+  'requested': 'Requested',
+  'approved': 'Approved',
+  'rejected': 'Rejected',
+  'active': 'Active',
+  'inactive': 'Inactive',
+  'suspended': 'Suspended',
+  'used': 'Used',
+  'failed': 'Failed',
+  'pending': 'Pending',
+  'paid_unfulfilled': 'Paid, not fulfilled',
 };
 
 // Label Indonesia untuk kode status dari backend.
 String statusLabel(String status, {String? label}) =>
     label ?? _labels[status] ?? status;
 
-// Label status berwarna (hijau/kuning/merah/abu) lewat AppColors.statusColor.
-class StatusChip extends StatelessWidget {
-  const StatusChip(this.status, {super.key, this.label});
+// Status berwarna & keadaan kosong/galat memakai widget desain baru
+// (AppStatusBadge, AppEmptyState, AppErrorState) supaya tampilannya seragam.
 
-  final String status;
-  final String? label;
+// Keadaan kosong/gagal untuk daftar yang dimuat manual (bukan lewat PagedList).
+Widget emptyStateWidget(String text) => AppEmptyState(title: text);
 
-  @override
-  Widget build(BuildContext context) {
-    final bad = status == 'paid_unfulfilled';
-    final fg = bad ? AppColors.danger : AppColors.statusColor(status);
-    final bg = bad ? AppColors.dangerSoft : AppColors.statusSoftColor(status);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        statusLabel(status, label: label),
-        style: TextStyle(color: fg, fontSize: 12, fontWeight: FontWeight.w700),
-      ),
-    );
-  }
-}
-
-class ErrorView extends StatelessWidget {
-  const ErrorView(this.message, this.onRetry, {super.key});
-
-  final String message;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.error_outline, color: AppColors.danger, size: 40),
-            const SizedBox(height: 8),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
-            OutlinedButton(onPressed: onRetry, child: const Text('Coba lagi')),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class EmptyView extends StatelessWidget {
-  const EmptyView(this.text, {super.key});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(text, style: const TextStyle(color: AppColors.textSecondary)),
-      ),
-    );
-  }
-}
-
-// Baris "label : nilai" untuk halaman detail.
-class InfoRow extends StatelessWidget {
-  const InfoRow(this.label, this.value, {super.key});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 120,
-            child: Text(label, style: const TextStyle(color: AppColors.textSecondary)),
-          ),
-          Expanded(child: Text(value.isEmpty ? '-' : value)),
-        ],
-      ),
-    );
-  }
-}
+Widget errorStateWidget(String message, VoidCallback onRetry) =>
+    AppErrorState(message: message, onRetry: onRetry);
 
 // Dialog konfirmasi untuk aksi berbahaya.
 Future<bool> confirmDialog(
   BuildContext context, {
   required String title,
   required String message,
-  String confirmText = 'Ya, lanjutkan',
+  String confirmText = 'Yes, continue',
   bool danger = false,
 }) async {
   final result = await showDialog<bool>(
@@ -148,7 +65,7 @@ Future<bool> confirmDialog(
       title: Text(title),
       content: Text(message),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Batal')),
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
         FilledButton(
           style: danger ? FilledButton.styleFrom(backgroundColor: AppColors.danger) : null,
           onPressed: () => Navigator.pop(ctx, true),
@@ -164,9 +81,9 @@ Future<bool> confirmDialog(
 Future<String?> reasonDialog(
   BuildContext context, {
   required String title,
-  String hint = 'Alasan',
+  String hint = 'Reason',
   bool required = false,
-  String confirmText = 'Kirim',
+  String confirmText = 'Send',
 }) {
   final ctrl = TextEditingController();
   String? err;
@@ -181,12 +98,12 @@ Future<String?> reasonDialog(
           decoration: InputDecoration(labelText: hint, errorText: err),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Batal')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
           FilledButton(
             onPressed: () {
               final t = ctrl.text.trim();
               if (required && t.length < 3) {
-                setS(() => err = 'Alasan minimal 3 karakter');
+                setS(() => err = 'Reason must be at least 3 characters');
                 return;
               }
               Navigator.pop(ctx, t);
@@ -208,31 +125,7 @@ Future<DateTimeRange?> pickRange(BuildContext context, DateTimeRange? current) {
   );
 }
 
-// Menu titik tiga: Ubah / Hapus (atau Pulihkan bila sudah dihapus).
-class ItemMenu extends StatelessWidget {
-  const ItemMenu({super.key, required this.inactive, required this.onEdit, required this.onToggle});
 
-  final bool inactive;
-  final VoidCallback onEdit;
-  final VoidCallback onToggle;
-
-  @override
-  Widget build(BuildContext context) {
-    return PopupMenuButton<String>(
-      onSelected: (v) {
-        if (v == 'edit') {
-          onEdit();
-        } else {
-          onToggle();
-        }
-      },
-      itemBuilder: (_) => [
-        const PopupMenuItem(value: 'edit', child: Text('Ubah')),
-        PopupMenuItem(value: 'toggle', child: Text(inactive ? 'Pulihkan' : 'Hapus')),
-      ],
-    );
-  }
-}
 
 // Soft delete / restore item katalog dengan dialog konfirmasi. true bila berhasil.
 Future<bool> toggleActive(
@@ -244,11 +137,11 @@ Future<bool> toggleActive(
 }) async {
   final ok = await confirmDialog(
     context,
-    title: inactive ? 'Pulihkan item?' : 'Hapus item?',
+    title: inactive ? 'Restore item?' : 'Delete item?',
     message: inactive
-        ? '$name akan diaktifkan kembali.'
-        : '$name akan dinonaktifkan (soft delete) dan bisa dipulihkan lagi.',
-    confirmText: inactive ? 'Pulihkan' : 'Hapus',
+        ? '$name will be enabled again.'
+        : '$name will be deactivated (soft delete) and can be restored later.',
+    confirmText: inactive ? 'Restore' : 'Delete',
     danger: !inactive,
   );
   if (!ok || !context.mounted) return false;

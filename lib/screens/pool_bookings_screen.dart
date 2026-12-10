@@ -17,11 +17,11 @@ class _PoolBookingsScreenState extends State<PoolBookingsScreen> {
   // "Diajukan" di urutan pertama: itu yang butuh tindakan admin.
   static const _statuses = <(String?, String)>[
     ('requested', 'Diajukan'),
-    ('approved', 'Disetujui'),
+    ('approved', 'Approved'),
     ('completed', 'Selesai'),
-    ('rejected', 'Ditolak'),
+    ('rejected', 'Rejected'),
     ('cancelled', 'Dibatalkan'),
-    (null, 'Semua'),
+    (null, 'All'),
   ];
 
   String? _status = 'requested';
@@ -44,8 +44,8 @@ class _PoolBookingsScreenState extends State<PoolBookingsScreen> {
         .$2;
 
     return AppListPageView(
-      title: 'Reservasi kolam',
-      subtitle: 'Pengajuan sewa kolam dari pelanggan',
+      title: 'Pool reservations',
+      subtitle: 'Pool rental requests from customers',
       filters: [for (final s in _statuses) s.$2],
       selectedFilter: selectedLabel,
       onFilterSelected: (label) => setState(() {
@@ -55,15 +55,15 @@ class _PoolBookingsScreenState extends State<PoolBookingsScreen> {
       bodySliver: AppPagedSliver<PoolBooking>(
         key: ValueKey('$_status|$_version'),
         fetch: (p) => AdminService.poolBookings(page: p, status: _status),
-        emptyTitle: 'Tidak ada reservasi',
-        emptyMessage: 'Tidak ada pengajuan pada status ini.',
+        emptyTitle: 'No reservations',
+        emptyMessage: 'No requests with this status.',
         emptyIcon: Icons.event_available_outlined,
         itemBuilder: (context, b) => AppRowCard(
           data: AppRowData(
             title: '${b.scheduleName} • ${Fmt.date(b.bookingDate)}',
             subtitle: b.requestCode,
             meta: '${Fmt.time(b.startTime)}-${Fmt.time(b.endTime)} • '
-                '${b.participantCount} peserta',
+                '${b.participantCount} participants',
             trailing: Fmt.rupiah(b.price),
             badge: statusLabel(b.status),
             badgeType: appStatusTypeOf(b.status),
@@ -108,25 +108,25 @@ class _BookingSheetState extends State<_BookingSheet> {
       context,
       title: 'Setujui reservasi?',
       message:
-          'Seluruh kolam pada sesi ini akan dikunci dan pelanggan bisa membayar.',
+          'The whole pool for this session will be locked and the customer can pay.',
       confirmText: 'Setujui',
     );
     if (!ok || !mounted) return;
     await _run(() => AdminService.approvePoolBooking(widget.booking.id),
-        'Reservasi disetujui');
+        'Reservation approved');
   }
 
   Future<void> _reject() async {
     final reason = await reasonDialog(
       context,
       title: 'Tolak reservasi?',
-      hint: 'Alasan penolakan (wajib)',
+      hint: 'Rejection reason (required)',
       required: true,
       confirmText: 'Tolak',
     );
     if (reason == null || !mounted) return;
     await _run(() => AdminService.rejectPoolBooking(widget.booking.id, reason),
-        'Reservasi ditolak');
+        'Reservation rejected');
   }
 
   @override
@@ -161,16 +161,16 @@ class _BookingSheetState extends State<_BookingSheet> {
             const SizedBox(height: 16),
             AppInfoCard(
               items: [
-                AppInfoData('Sesi', b.scheduleName),
-                AppInfoData('Tanggal', Fmt.date(b.bookingDate)),
-                AppInfoData('Jam',
+                AppInfoData('Session', b.scheduleName),
+                AppInfoData('Date', Fmt.date(b.bookingDate)),
+                AppInfoData('Time',
                     '${Fmt.time(b.startTime)} - ${Fmt.time(b.endTime)}'),
-                AppInfoData('Durasi', '${b.durationHours} jam'),
-                AppInfoData('Peserta', '${b.participantCount} orang'),
-                AppInfoData('Harga sewa', Fmt.rupiah(b.price), emphasize: true),
-                if (b.notes.trim().isNotEmpty) AppInfoData('Catatan', b.notes),
+                AppInfoData('Duration', '${b.durationHours} hours'),
+                AppInfoData('Participants', '${b.participantCount} people'),
+                AppInfoData('Rental price', Fmt.rupiah(b.price), emphasize: true),
+                if (b.notes.trim().isNotEmpty) AppInfoData('Notes', b.notes),
                 if (b.rejectionReason.trim().isNotEmpty)
-                  AppInfoData('Alasan tolak', b.rejectionReason),
+                  AppInfoData('Rejection reason', b.rejectionReason),
                 AppInfoData('Diajukan', Fmt.dateTime(b.createdAt)),
               ],
             ),

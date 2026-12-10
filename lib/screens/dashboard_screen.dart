@@ -63,10 +63,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   String get _greeting {
     final hour = DateTime.now().hour;
-    if (hour < 11) return 'Selamat pagi';
-    if (hour < 15) return 'Selamat siang';
-    if (hour < 19) return 'Selamat sore';
-    return 'Selamat malam';
+    if (hour < 11) return 'Good morning';
+    if (hour < 15) return 'Good afternoon';
+    if (hour < 19) return 'Good evening';
+    return 'Good night';
   }
 
   @override
@@ -84,21 +84,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
         return AppDashboardView(
           greeting: greeting,
-          subtitle: 'Ringkasan operasional hari ini',
+          subtitle: 'Today\'s operational summary',
           isLoading: loading,
           errorMessage: error,
           onRetry: _reload,
           onRefresh: _refresh,
           headerAction: IconButton(
-            tooltip: 'Muat ulang',
+            tooltip: 'Reload',
             onPressed: _reload,
             icon: const Icon(Icons.refresh_rounded),
           ),
           stats: d == null ? const [] : _stats(d),
           charts: [_trendChart()],
-          operationalTitle: 'Operasional kolam',
+          operationalTitle: 'Pool operations',
           operational: d == null ? const [] : _operational(d),
-          recentTitle: 'Pesanan menunggu tindakan',
+          recentTitle: 'Orders needing attention',
           recent: d == null ? const [] : _attention(d),
           onSeeAllRecent: widget.onSeeOrders,
         );
@@ -119,12 +119,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final total = _trend.fold<double>(0, (s, r) => s + toDouble(r.revenue));
     final orders = _trend.fold<int>(0, (s, r) => s + r.orders);
     return AppChartData(
-      title: 'Pendapatan 7 hari terakhir',
+      title: 'Revenue over the last 7 days',
       subtitle: _trendLoading
-          ? 'Memuat data...'
+          ? 'Loading data...'
           : _trend.isEmpty
-              ? 'Belum ada pendapatan pada periode ini'
-              : 'Total ${Fmt.rupiah(total)} dari $orders pesanan',
+              ? 'No revenue in this period'
+              : 'Total ${Fmt.rupiah(total)} from $orders orders',
       valueFormatter: Fmt.rupiah,
       points: [
         for (final r in _trend)
@@ -138,27 +138,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final month = Fmt.rupiah(d.revenue['thisMonth']);
     return [
       AppStatData(
-        label: 'Pendapatan hari ini',
+        label: 'Revenue today',
         value: today,
         icon: Icons.payments_outlined,
         caption: 'Bulan ini $month',
       ),
       AppStatData(
-        label: 'Pesanan',
+        label: 'Orders',
         value: '${toInt(d.orders['total'])}',
         icon: Icons.receipt_long_outlined,
-        caption: '${toInt(d.orders['pendingPayment'])} menunggu bayar',
+        caption: '${toInt(d.orders['pendingPayment'])} awaiting payment',
         tone: AppStatusType.primary,
       ),
       AppStatData(
-        label: 'Tiket terbit',
+        label: 'Tickets issued',
         value: '${toInt(d.tickets['total'])}',
         icon: Icons.confirmation_number_outlined,
-        caption: '${toInt(d.tickets['unused'])} belum dipakai',
+        caption: '${toInt(d.tickets['unused'])} not yet used',
         tone: AppStatusType.success,
       ),
       AppStatData(
-        label: 'Perlu refund',
+        label: 'Refunds needed',
         value: '${toInt(d.orders['needsRefund'])}',
         icon: Icons.assignment_return_outlined,
         caption: 'Tindak lanjut manual',
@@ -175,14 +175,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final percent = toInt(d.pool['percent']);
     return [
       AppInfoData(
-        'Okupansi kolam hari ini',
-        capacity == 0 ? 'Belum ada sesi' : '$booked / $capacity ($percent%)',
+        'Pool occupancy today',
+        capacity == 0 ? 'No sessions yet' : '$booked / $capacity ($percent%)',
         emphasize: true,
       ),
-      AppInfoData('Sesi mendatang', '${toInt(d.pool['upcomingSessions'])} sesi'),
-      AppInfoData('Reservasi menunggu', '${toInt(d.poolBookings['pendingApproval'])}'),
-      AppInfoData('Reservasi disetujui', '${toInt(d.poolBookings['approved'])}'),
-      AppInfoData('Total pelanggan', '${toInt(d.customers['total'])}'),
+      AppInfoData('Upcoming sessions', '${toInt(d.pool['upcomingSessions'])} sessions'),
+      AppInfoData('Pending reservations', '${toInt(d.poolBookings['pendingApproval'])}'),
+      AppInfoData('Approved reservations', '${toInt(d.poolBookings['approved'])}'),
+      AppInfoData('Total customers', '${toInt(d.customers['total'])}'),
     ];
   }
 
@@ -195,18 +195,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     if (pending > 0) {
       rows.add(AppRowData(
-        title: 'Pesanan menunggu pembayaran',
-        subtitle: '$pending pesanan belum dibayar',
+        title: 'Orders awaiting payment',
+        subtitle: '$pending orders not yet paid',
         icon: Icons.hourglass_bottom_rounded,
-        badge: 'Perlu cek',
+        badge: 'Needs review',
         badgeType: AppStatusType.warning,
         onTap: widget.onSeeOrders,
       ));
     }
     if (approvals > 0) {
       rows.add(AppRowData(
-        title: 'Reservasi kolam menunggu persetujuan',
-        subtitle: '$approvals pengajuan sewa kolam',
+        title: 'Pool reservations awaiting approval',
+        subtitle: '$approvals pool rental requests',
         icon: Icons.event_available_outlined,
         badge: 'Diajukan',
         badgeType: AppStatusType.warning,
@@ -214,8 +214,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
     if (refund > 0) {
       rows.add(AppRowData(
-        title: 'Pesanan perlu refund',
-        subtitle: '$refund pesanan dibatalkan setelah dibayar',
+        title: 'Orders needing refund',
+        subtitle: '$refund orders cancelled after payment',
         icon: Icons.assignment_return_outlined,
         badge: 'Refund',
         badgeType: AppStatusType.danger,
@@ -224,8 +224,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
     if (rows.isEmpty) {
       rows.add(const AppRowData(
-        title: 'Semua beres',
-        subtitle: 'Tidak ada pesanan atau reservasi yang menunggu tindakan.',
+        title: 'All clear',
+        subtitle: 'No orders or reservations need attention.',
         icon: Icons.task_alt_rounded,
         badge: 'Aman',
         badgeType: AppStatusType.success,

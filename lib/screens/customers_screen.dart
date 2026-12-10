@@ -17,10 +17,10 @@ class CustomersScreen extends StatefulWidget {
 class _CustomersScreenState extends State<CustomersScreen> {
   // Status backend -> label Indonesia. null = semua.
   static const _statuses = <(String?, String)>[
-    (null, 'Semua'),
-    ('active', 'Aktif'),
-    ('inactive', 'Nonaktif'),
-    ('suspended', 'Ditangguhkan'),
+    (null, 'All'),
+    ('active', 'Active'),
+    ('inactive', 'Inactive'),
+    ('suspended', 'Suspended'),
   ];
 
   final _search = TextEditingController();
@@ -52,10 +52,10 @@ class _CustomersScreenState extends State<CustomersScreen> {
         .$2;
 
     return AppListPageView(
-      title: 'Pelanggan',
-      subtitle: 'Akun pelanggan dan admin',
+      title: 'Customers',
+      subtitle: 'Customer and admin accounts',
       searchController: _search,
-      searchHint: 'Cari nama atau email',
+      searchHint: 'Search name or email',
       onSearchChanged: (v) => setState(() {
         _applied = v.trim();
         _version++;
@@ -70,8 +70,8 @@ class _CustomersScreenState extends State<CustomersScreen> {
         key: ValueKey('$_applied|$_status|$_version'),
         fetch: (p) =>
             AdminService.customers(page: p, search: _applied, status: _status),
-        emptyTitle: 'Pelanggan tidak ditemukan',
-        emptyMessage: 'Coba ubah kata kunci atau filter status.',
+        emptyTitle: 'No customers found',
+        emptyMessage: 'Try changing the keyword or status filter.',
         emptyIcon: Icons.people_outline_rounded,
         itemBuilder: (context, c) => AppRowCard(
           data: AppRowData(

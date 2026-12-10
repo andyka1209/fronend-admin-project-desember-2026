@@ -26,13 +26,13 @@ class CatalogScreen extends StatelessWidget {
                     child: Center(
                       child: AppRoundButton(
                         icon: Icons.arrow_back_rounded,
-                        tooltip: 'Kembali',
+                        tooltip: 'Back',
                         onPressed: () => Navigator.maybePop(context),
                       ),
                     ),
                   )
                 : null,
-            title: const Text('Katalog'),
+            title: const Text('Catalog'),
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(68),
               child: Padding(
@@ -46,9 +46,9 @@ class CatalogScreen extends StatelessWidget {
                   ),
                   child: const TabBar(
                     tabs: [
-                      Tab(text: 'Kategori'),
-                      Tab(text: 'Tiket'),
-                      Tab(text: 'Jadwal'),
+                      Tab(text: 'Categories'),
+                      Tab(text: 'Tickets'),
+                      Tab(text: 'Schedules'),
                     ],
                   ),
                 ),

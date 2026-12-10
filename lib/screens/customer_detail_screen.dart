@@ -24,9 +24,9 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
     final status = await showDialog<String>(
       context: context,
       builder: (ctx) => SimpleDialog(
-        title: const Text('Ubah status akun'),
+        title: const Text('Change account status'),
         children: [
-          for (final s in const [('active', 'Aktif'), ('inactive', 'Nonaktif'), ('suspended', 'Ditangguhkan')])
+          for (final s in const [('active', 'Active'), ('inactive', 'Inactive'), ('suspended', 'Suspended')])
             if (s.$1 != current)
               SimpleDialogOption(onPressed: () => Navigator.pop(ctx, s.$1), child: Text(s.$2)),
         ],
@@ -35,16 +35,16 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
     if (status == null || !mounted) return;
     final reason = await reasonDialog(
       context,
-      title: 'Ubah status ke "$status"?',
-      hint: 'Alasan (opsional)',
-      confirmText: 'Simpan',
+      title: 'Change status to "$status"?',
+      hint: 'Reason (optional)',
+      confirmText: 'Save',
     );
     if (reason == null || !mounted) return;
     try {
       await AdminService.setCustomerStatus(widget.customerId, status, reason: reason);
       if (!mounted) return;
       _changed = true;
-      showMsg(context, 'Status diperbarui');
+      showMsg(context, 'Status updated');
       _reload();
     } catch (e) {
       if (!mounted) return;
@@ -69,8 +69,8 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
           final u = d?.customer;
 
           return AppDetailView(
-            pageTitle: 'Detail pelanggan',
-            heading: u?.name ?? 'Memuat...',
+            pageTitle: 'Customer details',
+            heading: u?.name ?? 'Loading...',
             subheading: u?.email,
             avatarName: u?.name,
             badge: u == null ? null : statusLabel(u.status),
@@ -82,7 +82,7 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
             onRetry: _reload,
             actions: [
               IconButton(
-                tooltip: 'Muat ulang',
+                tooltip: 'Reload',
                 onPressed: _reload,
                 icon: const Icon(Icons.refresh_rounded),
               ),
@@ -96,7 +96,7 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
                     child: SizedBox(
                       width: 260,
                       child: AppButton(
-                        label: 'Ubah status akun',
+                        label: 'Change account status',
                         icon: Icons.manage_accounts_outlined,
                         variant: AppButtonVariant.secondary,
                         onPressed: () => _changeStatus(u.status),
@@ -105,35 +105,35 @@ class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
                   ),
             sections: [
               AppDetailSection(
-                title: 'Kontak',
+                title: 'Contact',
                 info: [
                   AppInfoData('Email', _orDash(u?.email)),
-                  AppInfoData('Telepon', _orDash(u?.phone)),
-                  AppInfoData('Alamat', _orDash(d?.address)),
+                  AppInfoData('Phone', _orDash(u?.phone)),
+                  AppInfoData('Address', _orDash(d?.address)),
                   AppInfoData(
-                    'Peran',
+                    'Role',
                     u == null
                         ? '-'
-                        : (u.role == 'admin' ? 'Admin' : 'Pelanggan'),
+                        : (u.role == 'admin' ? 'Admin' : 'Customer'),
                   ),
-                  AppInfoData('Terdaftar',
+                  AppInfoData('Registered',
                       d == null ? '-' : Fmt.dateTime(d.createdAt)),
                 ],
               ),
               AppDetailSection(
-                title: 'Ringkasan belanja',
+                title: 'Spending summary',
                 info: [
-                  AppInfoData('Total pesanan', d == null ? '-' : '${d.totalOrders}'),
+                  AppInfoData('Total orders', d == null ? '-' : '${d.totalOrders}'),
                   AppInfoData(
-                    'Total belanja',
+                    'Total spent',
                     d == null ? '-' : Fmt.rupiah(d.totalSpent),
                     emphasize: true,
                   ),
                 ],
               ),
               AppDetailSection(
-                title: 'Pesanan terakhir',
-                emptyMessage: 'Belum ada pesanan',
+                title: 'Recent orders',
+                emptyMessage: 'No orders yet',
                 rows: [
                   for (final o in d?.recentOrders ?? const <OrderBrief>[])
                     AppRowData(

@@ -526,7 +526,7 @@ class AppChartCard extends StatelessWidget {
               height: 120,
               child: Center(
                 child: Text(
-                  'Belum ada data untuk ditampilkan',
+                  'No data to display',
                   style: TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,

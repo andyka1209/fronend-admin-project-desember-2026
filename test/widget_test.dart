@@ -19,7 +19,7 @@ void main() {
     // FutureBuilder menunggu AuthService.restore() selesai.
     await tester.pumpAndSettle();
 
-    expect(find.text('SwimEase Admin'), findsOneWidget);
+    expect(find.text('SwimEase'), findsOneWidget);
     expect(find.text('Masuk'), findsOneWidget);
   });
 }

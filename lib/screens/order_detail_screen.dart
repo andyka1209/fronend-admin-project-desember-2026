@@ -36,27 +36,27 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
   Future<void> _cancel() async {
     final reason = await reasonDialog(
       context,
-      title: 'Batalkan pesanan?',
-      hint: 'Alasan (opsional)',
-      confirmText: 'Batalkan pesanan',
+      title: 'Cancel order?',
+      hint: 'Reason (optional)',
+      confirmText: 'Cancel order',
     );
     if (reason == null || !mounted) return;
     await _run(() => AdminService.cancelOrder(widget.orderId, reason: reason),
-        'Pesanan dibatalkan');
+        'Order cancelled');
   }
 
   Future<void> _flag(bool value) async {
     final ok = await confirmDialog(
       context,
-      title: value ? 'Tandai perlu refund?' : 'Hapus tanda refund?',
+      title: value ? 'Flag as needing refund?' : 'Remove refund flag?',
       message: value
-          ? 'Pesanan masuk daftar kerja refund manual.'
-          : 'Pesanan dikeluarkan dari daftar refund.',
+          ? 'The order is added to the manual refund work list.'
+          : 'The order is removed from the refund list.',
     );
     if (!ok || !mounted) return;
     await _run(
       () => AdminService.setRefundFlag(widget.orderId, value),
-      value ? 'Ditandai perlu refund' : 'Tanda refund dihapus',
+      value ? 'Flagged as needing refund' : 'Refund flag removed',
     );
   }
 
@@ -78,15 +78,15 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
             : '${Fmt.time(o.startTime)} - ${Fmt.time(o.endTime)}';
 
         return AppDetailView(
-          pageTitle: 'Detail pesanan',
-          heading: o == null ? 'Memuat...' : _orDash(o.orderCode),
+          pageTitle: 'Order details',
+          heading: o == null ? 'Loading...' : _orDash(o.orderCode),
           subheading: o == null
               ? null
               : (o.itemName.trim().isEmpty ? null : o.itemName),
           icon: Icons.receipt_long_outlined,
           badge: o == null
               ? null
-              : (o.needsRefund ? 'Perlu refund' : statusLabel(o.status)),
+              : (o.needsRefund ? 'Refund needed' : statusLabel(o.status)),
           badgeType: o == null
               ? AppStatusType.neutral
               : (o.needsRefund
@@ -97,7 +97,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           onRetry: _reload,
           actions: [
             IconButton(
-              tooltip: 'Muat ulang',
+              tooltip: 'Reload',
               onPressed: _reload,
               icon: const Icon(Icons.refresh_rounded),
             ),
@@ -107,48 +107,48 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
               ? const []
               : [
                   AppDetailSection(
-                    title: 'Rincian item',
+                    title: 'Item details',
                     info: [
-                      AppInfoData('Jenis',
-                          o.itemKind == 'pool_rental' ? 'Sewa kolam' : 'Tiket'),
-                      AppInfoData('Jumlah', '${o.quantity}'),
-                      AppInfoData('Harga satuan', Fmt.rupiah(o.unitPrice)),
+                      AppInfoData('Type',
+                          o.itemKind == 'pool_rental' ? 'Pool rental' : 'Ticket'),
+                      AppInfoData('Quantity', '${o.quantity}'),
+                      AppInfoData('Unit price', Fmt.rupiah(o.unitPrice)),
                       AppInfoData('Total', Fmt.rupiah(o.totalAmount),
                           emphasize: true),
-                      AppInfoData('Tgl kunjungan', Fmt.date(o.visitDate)),
-                      AppInfoData('Jam', timeRange),
-                      AppInfoData('Dibuat', Fmt.dateTime(o.createdAt)),
+                      AppInfoData('Visit date', Fmt.date(o.visitDate)),
+                      AppInfoData('Time', timeRange),
+                      AppInfoData('Created', Fmt.dateTime(o.createdAt)),
                       if (o.notes.trim().isNotEmpty)
-                        AppInfoData('Catatan', o.notes),
+                        AppInfoData('Notes', o.notes),
                       if (o.refundReason.trim().isNotEmpty)
-                        AppInfoData('Alasan refund', o.refundReason),
+                        AppInfoData('Refund reason', o.refundReason),
                     ],
                   ),
                   AppDetailSection(
-                    title: 'Pembayaran',
+                    title: 'Payment',
                     info: [
                       AppInfoData('Status',
                           o.paymentStatus.trim().isEmpty
                               ? '-'
                               : statusLabel(o.paymentStatus)),
-                      AppInfoData('Metode', _orDash(o.paymentMethod)),
+                      AppInfoData('Method', _orDash(o.paymentMethod)),
                       AppInfoData(
-                          'Dibayar',
+                          'Paid',
                           o.paidAt.trim().isEmpty
                               ? '-'
                               : Fmt.dateTime(o.paidAt)),
                     ],
                   ),
                   AppDetailSection(
-                    title: 'Tiket terbit',
-                    emptyMessage: 'Belum ada tiket yang diterbitkan.',
+                    title: 'Issued tickets',
+                    emptyMessage: 'No tickets issued yet.',
                     rows: [
                       for (final t in o.tickets)
                         AppRowData(
                           title: _orDash(t.code),
                           subtitle: t.usedAt.trim().isEmpty
-                              ? 'Belum dipakai'
-                              : 'Dipakai ${Fmt.dateTime(t.usedAt)}',
+                              ? 'Not used'
+                              : 'Used ${Fmt.dateTime(t.usedAt)}',
                           badge: statusLabel(t.status),
                           badgeType: appStatusTypeOf(t.status),
                           icon: Icons.confirmation_number_outlined,
@@ -171,7 +171,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
           SizedBox(
             width: 220,
             child: AppButton(
-              label: 'Batalkan pesanan',
+              label: 'Cancel order',
               icon: Icons.cancel_outlined,
               variant: AppButtonVariant.danger,
               onPressed: _cancel,
@@ -180,7 +180,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
         SizedBox(
           width: 220,
           child: AppButton(
-            label: o.needsRefund ? 'Hapus tanda refund' : 'Tandai perlu refund',
+            label: o.needsRefund ? 'Remove refund flag' : 'Flag as needing refund',
             icon: Icons.assignment_return_outlined,
             variant: AppButtonVariant.secondary,
             onPressed: () => _flag(!o.needsRefund),

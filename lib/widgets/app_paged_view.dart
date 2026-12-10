@@ -1,10 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
-import '../config/app_theme.dart';
 import '../models/paged.dart';
-import '../shared/widgets/app_card.dart';
 import '../shared/widgets/app_states.dart';
-import '../shared/widgets/app_status_badge.dart';
 import 'common.dart';
 
 /// Daftar berhalaman (pagination) berbentuk sliver, supaya bisa disisipkan ke
@@ -18,7 +15,7 @@ class AppPagedSliver<T> extends StatefulWidget {
     super.key,
     required this.fetch,
     required this.itemBuilder,
-    this.emptyTitle = 'Belum ada data',
+    this.emptyTitle = 'No data yet',
     this.emptyMessage,
     this.emptyIcon = Icons.inbox_outlined,
     this.wideBreakpoint = 840,
@@ -225,7 +222,7 @@ class _Footer extends StatelessWidget {
           child: TextButton.icon(
             onPressed: onLoadMore,
             icon: const Icon(Icons.refresh_rounded, size: 18),
-            label: const Text('Coba lagi'),
+            label: const Text('Try again'),
           ),
         ),
       );
@@ -251,148 +248,6 @@ class _Footer extends StatelessWidget {
           onPressed: onLoadMore,
           child: const Text('Muat lagi'),
         ),
-      ),
-    );
-  }
-}
-
-/// Daftar berhalaman sederhana yang bisa langsung dipakai di dalam Scaffold
-/// (tanpa sliver). Berguna untuk tab katalog.
-class AppPagedList<T> extends StatelessWidget {
-  const AppPagedList({
-    super.key,
-    required this.fetch,
-    required this.itemBuilder,
-    this.emptyTitle = 'Belum ada data',
-    this.emptyMessage,
-    this.emptyIcon = Icons.inbox_outlined,
-  });
-
-  final Future<Paged<T>> Function(int page) fetch;
-  final Widget Function(BuildContext context, T item) itemBuilder;
-  final String emptyTitle;
-  final String? emptyMessage;
-  final IconData emptyIcon;
-
-  @override
-  Widget build(BuildContext context) {
-    // CustomScrollView dipakai agar sliver yang sama bisa dipakai ulang.
-    return CustomScrollView(
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          sliver: AppPagedSliver<T>(
-            fetch: fetch,
-            itemBuilder: itemBuilder,
-            emptyTitle: emptyTitle,
-            emptyMessage: emptyMessage,
-            emptyIcon: emptyIcon,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Kartu baris tunggal untuk item katalog yang memakai AppPagedSliver.
-class AppCatalogRow extends StatelessWidget {
-  const AppCatalogRow({
-    super.key,
-    required this.title,
-    this.subtitle,
-    this.meta,
-    this.trailing,
-    this.badge,
-    this.badgeType = AppStatusType.neutral,
-    this.leading,
-    this.onTap,
-    this.onMenu,
-  });
-
-  final String title;
-  final String? subtitle;
-  final String? meta;
-  final String? trailing;
-  final String? badge;
-  final AppStatusType badgeType;
-  final Widget? leading;
-  final VoidCallback? onTap;
-  final Widget? onMenu;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      onTap: onTap,
-      padding: const EdgeInsets.all(14),
-      child: Row(
-        children: [
-          if (leading != null) ...[leading!, const SizedBox(width: 12)],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                    if (badge != null) ...[
-                      const SizedBox(width: 8),
-                      AppStatusBadge(label: badge!, type: badgeType),
-                    ],
-                  ],
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-                if (meta != null) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    meta!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                ],
-                if (trailing != null) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    trailing!,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.navy,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          if (onMenu != null)
-            SizedBox(width: 40, height: 40, child: Center(child: onMenu)),
-        ],
       ),
     );
   }

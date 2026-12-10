@@ -22,22 +22,22 @@ class _HomeScreenState extends State<HomeScreen> {
       selectedIcon: Icons.dashboard_rounded,
     ),
     AppNavItem(
-      label: 'Kasir',
+      label: 'Cashier',
       icon: Icons.qr_code_scanner_outlined,
       selectedIcon: Icons.qr_code_scanner_rounded,
     ),
     AppNavItem(
-      label: 'Pesanan',
+      label: 'Orders',
       icon: Icons.receipt_long_outlined,
       selectedIcon: Icons.receipt_long_rounded,
     ),
     AppNavItem(
-      label: 'Reservasi',
+      label: 'Reservations',
       icon: Icons.event_available_outlined,
       selectedIcon: Icons.event_available_rounded,
     ),
     AppNavItem(
-      label: 'Lainnya',
+      label: 'More',
       icon: Icons.menu_rounded,
       selectedIcon: Icons.menu_open_rounded,
     ),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/paged.dart';
+import '../shared/widgets/app_states.dart';
 import 'common.dart';
 
 // Daftar data berhalaman (pagination) yang dipakai ulang oleh banyak layar.
@@ -11,7 +12,7 @@ class PagedList<T> extends StatefulWidget {
     super.key,
     required this.fetch,
     required this.itemBuilder,
-    this.emptyText = 'Belum ada data',
+    this.emptyText = 'No data yet',
   });
 
   // Dipanggil dengan nomor halaman (mulai dari 1).
@@ -94,13 +95,13 @@ class _PagedListState<T> extends State<PagedList<T>> {
   @override
   Widget build(BuildContext context) {
     if (_initialLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const AppLoadingState();
     }
     if (_error != null && _items.isEmpty) {
-      return ErrorView(_error!, _loadFirst);
+      return AppErrorState(message: _error!, onRetry: _loadFirst);
     }
     if (_items.isEmpty) {
-      return EmptyView(widget.emptyText);
+      return AppEmptyState(title: widget.emptyText);
     }
     return ListView.builder(
       controller: _scroll,
@@ -116,7 +117,7 @@ class _PagedListState<T> extends State<PagedList<T>> {
             child: Center(
               child: OutlinedButton(
                 onPressed: _loadMore,
-                child: const Text('Coba lagi'),
+                child: const Text('Try again'),
               ),
             ),
           );

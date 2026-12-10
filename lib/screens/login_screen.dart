@@ -107,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         const SizedBox(height: 4),
                         const Text(
-                          'Silahkan login, jika sudah memiliki akun.',
+                          'Please sign in if you already have an account.',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: AppColors.textSecondary),
                         ),
@@ -163,10 +163,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ),
                                   validator: (v) {
                                     final t = (v ?? '').trim();
-                                    if (t.isEmpty) return 'Email wajib diisi';
+                                    if (t.isEmpty) return 'Email is required';
                                     if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
                                         .hasMatch(t)) {
-                                      return 'Format email tidak valid';
+                                      return 'Invalid email format';
                                     }
                                     return null;
                                   },
@@ -192,12 +192,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                                   ),
                                   validator: (v) => (v ?? '').isEmpty
-                                      ? 'Password wajib diisi'
+                                      ? 'Password is required'
                                       : null,
                                 ),
                                 const SizedBox(height: 24),
                                 AppButton(
-                                  label: 'Masuk',
+                                  label: 'Sign in',
                                   isLoading: _loading,
                                   onPressed: _submit,
                                 ),

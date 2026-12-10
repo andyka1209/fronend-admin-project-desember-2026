@@ -37,7 +37,7 @@ class AppEmptyState extends StatelessWidget {
   const AppEmptyState({
     super.key,
     this.icon = Icons.inbox_outlined,
-    this.title = 'Belum ada data',
+    this.title = 'No data yet',
     this.message,
     this.action,
   });
@@ -112,7 +112,7 @@ class AppErrorState extends StatelessWidget {
           : SizedBox(
               width: 200,
               child: AppButton(
-                label: 'Coba lagi',
+                label: 'Try again',
                 icon: Icons.refresh_rounded,
                 variant: AppButtonVariant.secondary,
                 onPressed: onRetry,

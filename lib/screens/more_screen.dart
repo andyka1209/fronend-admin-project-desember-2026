@@ -20,9 +20,9 @@ class MoreScreen extends StatelessWidget {
   Future<void> _logout(BuildContext context) async {
     final ok = await confirmDialog(
       context,
-      title: 'Keluar dari akun?',
-      message: 'Anda harus login lagi untuk memakai aplikasi.',
-      confirmText: 'Keluar',
+      title: 'Sign out of account?',
+      message: 'You will need to sign in again to use the app.',
+      confirmText: 'Sign out',
       danger: true,
     );
     if (!ok || !context.mounted) return;
@@ -38,57 +38,57 @@ class MoreScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final user = AuthService.currentUser;
     return AppMoreView(
-      title: 'Lainnya',
+      title: 'More',
       profileName: (user?.name ?? '').trim().isEmpty ? 'Admin' : user!.name,
       profileSubtitle: user?.email ?? '-',
       footerText: 'SwimEase Admin • v1.0.0',
       groups: [
         AppMenuGroup(
-          title: 'Kelola',
+          title: 'Manage',
           items: [
             AppMenuItem(
-              label: 'Katalog',
-              subtitle: 'Kategori, tiket, dan jadwal',
+              label: 'Catalog',
+              subtitle: 'Categories, tickets, and schedules',
               icon: Icons.category_outlined,
               onTap: () => _go(context, const CatalogScreen()),
             ),
             AppMenuItem(
-              label: 'Pelanggan',
-              subtitle: 'Akun pelanggan dan admin',
+              label: 'Customers',
+              subtitle: 'Customer and admin accounts',
               icon: Icons.people_outline,
               onTap: () => _go(context, const CustomersScreen()),
             ),
             AppMenuItem(
-              label: 'Pembayaran',
-              subtitle: 'Riwayat pembayaran pesanan',
+              label: 'Payments',
+              subtitle: 'Order payment history',
               icon: Icons.payments_outlined,
               onTap: () => _go(context, const PaymentsScreen()),
             ),
           ],
         ),
         AppMenuGroup(
-          title: 'Laporan & pemantauan',
+          title: 'Reports & monitoring',
           items: [
             AppMenuItem(
-              label: 'Laporan pendapatan',
-              subtitle: 'Tren harian dan bulanan',
+              label: 'Revenue report',
+              subtitle: 'Daily and monthly trends',
               icon: Icons.bar_chart_outlined,
               onTap: () => _go(context, const ReportScreen()),
             ),
             AppMenuItem(
               label: 'Audit log',
-              subtitle: 'Riwayat aktivitas sistem',
+              subtitle: 'System activity history',
               icon: Icons.history_rounded,
               onTap: () => _go(context, const AuditLogScreen()),
             ),
           ],
         ),
         AppMenuGroup(
-          title: 'Akun',
+          title: 'Account',
           items: [
             AppMenuItem(
-              label: 'Keluar',
-              subtitle: 'Akhiri sesi di perangkat ini',
+              label: 'Sign out',
+              subtitle: 'End the session on this device',
               icon: Icons.logout_rounded,
               destructive: true,
               onTap: () => _logout(context),

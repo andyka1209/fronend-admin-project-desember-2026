@@ -21,13 +21,13 @@ class _CashierScreenState extends State<CashierScreen> {
   String? _error, _errorCode;
 
   static const _titles = {
-    'TICKET_NOT_FOUND': 'Kode tidak ditemukan',
-    'TICKET_ALREADY_USED': 'Tiket sudah dipakai',
-    'TICKET_WRONG_DATE': 'Bukan tanggal kunjungan',
-    'TICKET_EXPIRED': 'Tiket kedaluwarsa',
-    'TICKET_CANCELLED': 'Tiket dibatalkan',
-    'TICKET_NOT_PAID': 'Tiket belum dibayar',
-    'TICKET_OUT_OF_VALIDITY': 'Di luar masa berlaku',
+    'TICKET_NOT_FOUND': 'Code not found',
+    'TICKET_ALREADY_USED': 'Ticket already used',
+    'TICKET_WRONG_DATE': 'Not the visit date',
+    'TICKET_EXPIRED': 'Ticket expired',
+    'TICKET_CANCELLED': 'Ticket cancelled',
+    'TICKET_NOT_PAID': 'Ticket not paid',
+    'TICKET_OUT_OF_VALIDITY': 'Outside validity period',
   };
 
   @override
@@ -51,7 +51,7 @@ class _CashierScreenState extends State<CashierScreen> {
     if (code.length < 8) {
       setState(() {
         _ticket = null;
-        _error = 'Kode tiket minimal 8 karakter';
+        _error = 'Ticket code must be at least 8 characters';
         _errorCode = 'VALIDATION_ERROR';
       });
       return;
@@ -87,10 +87,10 @@ class _CashierScreenState extends State<CashierScreen> {
     if (t == null) return;
     final ok = await confirmDialog(
       context,
-      title: 'Konfirmasi tiket?',
+      title: 'Confirm ticket?',
       message:
-          'Tiket ${t.ticketCode} akan ditandai sudah dipakai dan tidak bisa dipakai lagi.',
-      confirmText: 'Konfirmasi masuk',
+          'Ticket ${t.ticketCode} will be marked as used and cannot be used again.',
+      confirmText: 'Confirm entry',
     );
     if (!ok || !mounted) return;
     setState(() => _busy = true);
@@ -120,8 +120,8 @@ class _CashierScreenState extends State<CashierScreen> {
       slivers: [
         sliverBox(
           const AppPageHeader(
-            title: 'Kasir',
-            subtitle: 'Periksa dan konfirmasi tiket pelanggan',
+            title: 'Cashier',
+            subtitle: 'Check and confirm customer tickets',
           ),
         ),
         sliverGap(20),
@@ -132,20 +132,20 @@ class _CashierScreenState extends State<CashierScreen> {
               children: [
                 AppTextField(
                   controller: _code,
-                  label: 'Kode tiket',
-                  hint: 'Masukkan kode dari pelanggan',
+                  label: 'Ticket code',
+                  hint: 'Enter the code from the customer',
                   prefixIcon: Icons.qr_code_2_rounded,
                   textCapitalization: TextCapitalization.characters,
                   keyboardType: TextInputType.text,
                   suffix: IconButton(
-                    tooltip: 'Bersihkan',
+                    tooltip: 'Clear',
                     onPressed: _clear,
                     icon: const Icon(Icons.close_rounded),
                   ),
                 ),
                 const SizedBox(height: 16),
                 AppButton(
-                  label: 'Periksa tiket',
+                  label: 'Check ticket',
                   icon: Icons.search_rounded,
                   isLoading: _busy,
                   onPressed: _busy ? null : _check,
@@ -174,7 +174,7 @@ class _CashierScreenState extends State<CashierScreen> {
       return _Panel(
         type: type,
         icon: Icons.cancel_outlined,
-        title: _titles[code] ?? 'Verifikasi gagal',
+        title: _titles[code] ?? 'Verification failed',
         children: [
            Text(
             _error!,
@@ -193,23 +193,23 @@ class _CashierScreenState extends State<CashierScreen> {
     return _Panel(
       type: _used ? AppStatusType.neutral : AppStatusType.success,
       icon: _used ? Icons.how_to_reg_rounded : Icons.verified_outlined,
-      title: _used ? 'Tiket berhasil dipakai' : 'Tiket valid',
+      title: _used ? 'Ticket used successfully' : 'Ticket valid',
       children: [
         AppInfoCard(
           items: [
-            AppInfoData('Kode', t.ticketCode),
-            AppInfoData('Tiket', t.ticketName),
-            AppInfoData('Pesanan', t.orderCode),
-            AppInfoData('Tgl kunjungan', Fmt.date(t.visitDate)),
-            AppInfoData('Sesi', t.scheduleText),
-            AppInfoData('Jumlah', '${t.quantity} tiket'),
-            AppInfoData('Sisa belum pakai', '${t.remaining}', emphasize: true),
+            AppInfoData('Code', t.ticketCode),
+            AppInfoData('Ticket', t.ticketName),
+            AppInfoData('Order', t.orderCode),
+            AppInfoData('Visit date', Fmt.date(t.visitDate)),
+            AppInfoData('Session', t.scheduleText),
+            AppInfoData('Quantity', '${t.quantity} tickets'),
+            AppInfoData('Remaining unused', '${t.remaining}', emphasize: true),
           ],
         ),
         if (!_used) ...[
           const SizedBox(height: 16),
           AppButton(
-            label: 'Konfirmasi masuk',
+            label: 'Confirm entry',
             icon: Icons.check_circle_outline_rounded,
             onPressed: _confirm,
           ),

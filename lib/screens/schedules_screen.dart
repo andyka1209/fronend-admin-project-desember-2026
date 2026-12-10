@@ -65,27 +65,27 @@ class _SchedulesTabState extends State<SchedulesTab> {
     final d = DateTime.tryParse(ymd);
     if (d == null) return ymd.isEmpty ? '-' : ymd;
     const days = [
-      'Senin',
-      'Selasa',
-      'Rabu',
-      'Kamis',
-      'Jumat',
-      'Sabtu',
-      'Minggu',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
     ];
     const months = [
       'Jan',
       'Feb',
       'Mar',
       'Apr',
-      'Mei',
+      'May',
       'Jun',
       'Jul',
-      'Agu',
+      'Aug',
       'Sep',
-      'Okt',
+      'Oct',
       'Nov',
-      'Des',
+      'Dec',
     ];
     return '${days[d.weekday - 1]}, ${d.day} ${months[d.month - 1]}';
   }
@@ -100,18 +100,18 @@ class _SchedulesTabState extends State<SchedulesTab> {
       for (final entry in byDate.entries)
         AppScheduleDay(
           label: _dayLabel(entry.key),
-          caption: '${entry.value.length} sesi',
+          caption: '${entry.value.length} sessions',
           entries: [
             for (final s in entry.value)
               AppScheduleEntry(
                 timeLabel: '${Fmt.time(s.startTime)}–${Fmt.time(s.endTime)}',
                 title: s.name.isEmpty ? '-' : s.name,
                 subtitle:
-                    'Terisi ${s.booked}/${s.capacity}'
-                    '${s.rentable ? ' • Sewa ${Fmt.rupiah(s.rentalPrice)}' : ''}',
+                    '${s.booked}/${s.capacity} filled'
+                    '${s.rentable ? ' • Rental ${Fmt.rupiah(s.rentalPrice)}' : ''}',
                 badge: s.inactive
-                    ? 'Nonaktif'
-                    : (s.booked >= s.capacity ? 'Penuh' : 'Aktif'),
+                    ? 'Inactive'
+                    : (s.booked >= s.capacity ? 'Full' : 'Active'),
                 badgeType: s.inactive
                     ? AppStatusType.neutral
                     : (s.booked >= s.capacity
@@ -127,17 +127,17 @@ class _SchedulesTabState extends State<SchedulesTab> {
   @override
   Widget build(BuildContext context) {
     return AppScheduleView(
-      title: 'Jadwal',
-      subtitle: 'Sesi kolam per tanggal',
+      title: 'Schedules',
+      subtitle: 'Pool sessions per date',
       days: _grouped(),
       isLoading: _loading,
       errorMessage: _error,
       onRetry: _load,
       onRefresh: _load,
       onAdd: () => _edit(null),
-      addLabel: 'Tambah jadwal',
+      addLabel: 'Add schedule',
       headerAction: IconButton(
-        tooltip: 'Muat ulang',
+        tooltip: 'Reload',
         onPressed: _load,
         icon: const Icon(Icons.refresh_rounded),
       ),
@@ -217,7 +217,7 @@ class _ScheduleFormScreenState extends State<ScheduleFormScreen> {
     if (_end.compareTo(_start) <= 0) {
       showMsg(
         context,
-        'Jam selesai harus lebih besar dari jam mulai',
+        'End time must be later than start time',
         error: true,
       );
       return;
@@ -263,7 +263,7 @@ class _ScheduleFormScreenState extends State<ScheduleFormScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.item == null ? 'Tambah jadwal' : 'Ubah jadwal'),
+        title: Text(widget.item == null ? 'Add schedule' : 'Edit schedule'),
       ),
       body: Form(
         key: _form,
@@ -272,15 +272,15 @@ class _ScheduleFormScreenState extends State<ScheduleFormScreen> {
           children: [
             AppTextField(
               controller: _name,
-              label: 'Nama sesi',
-              hint: 'Mis. Sesi Pagi',
+              label: 'Session name',
+              hint: 'e.g. Morning Session',
               validator: (v) => (v ?? '').trim().length < 2
-                  ? 'Nama sesi minimal 2 karakter'
+                  ? 'Session name must be at least 2 characters'
                   : null,
             ),
             const SizedBox(height: 16),
             AppButton(
-              label: 'Tanggal: ${Fmt.date(_date)}',
+              label: 'Date: ${Fmt.date(_date)}',
               icon: Icons.calendar_today_rounded,
               variant: AppButtonVariant.ghost,
               onPressed: _pickDate,
@@ -310,29 +310,29 @@ class _ScheduleFormScreenState extends State<ScheduleFormScreen> {
             const SizedBox(height: 16),
             AppTextField(
               controller: _capacity,
-              label: 'Kapasitas',
+              label: 'Capacity',
               keyboardType: TextInputType.number,
               validator: (v) {
                 final n = int.tryParse((v ?? '').trim());
-                return n == null || n < 0 ? 'Kapasitas tidak valid' : null;
+                return n == null || n < 0 ? 'Invalid capacity' : null;
               },
             ),
             const SizedBox(height: 16),
             AppTextField(
               controller: _rental,
-              label: 'Harga sewa seluruh kolam (Rp)',
-              hint: '0 = tidak bisa disewa penuh',
+              label: 'Whole-pool rental price (Rp)',
+              hint: '0 = not available for full rental',
               keyboardType: TextInputType.number,
               validator: (v) {
                 final n = double.tryParse(
                   (v ?? '').trim().replaceAll(',', '.'),
                 );
-                return n == null || n < 0 ? 'Harga tidak valid' : null;
+                return n == null || n < 0 ? 'Invalid price' : null;
               },
             ),
             const SizedBox(height: 28),
             AppButton(
-              label: 'Simpan',
+              label: 'Save',
               icon: Icons.check_rounded,
               isLoading: _saving,
               onPressed: _saving ? null : _save,
@@ -341,8 +341,8 @@ class _ScheduleFormScreenState extends State<ScheduleFormScreen> {
               const SizedBox(height: 12),
               AppButton(
                 label: widget.item!.inactive
-                    ? 'Pulihkan jadwal'
-                    : 'Nonaktifkan jadwal',
+                    ? 'Restore schedule'
+                    : 'Deactivate schedule',
                 icon: widget.item!.inactive
                     ? Icons.restore_rounded
                     : Icons.block_rounded,

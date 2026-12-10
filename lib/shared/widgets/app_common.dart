@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../config/app_theme.dart';
+import 'app_status_badge.dart';
 
 // Dasar-dasar bersama untuk seluruh layar: ukuran, jarak, animasi kartu,
 // label status, panel hero, dan pembungkus "bagian".
@@ -11,7 +12,14 @@ const double kAppWideBreakpoint = 840;
 /// Jarak standar antar blok di dalam halaman.
 const double kAppGap = 16;
 
-enum AppTone { primary, success, warning, danger, neutral }
+/// Nada warna satu-satunya di aplikasi ini. Sebelumnya ada dua enum kembar
+/// (AppTone & AppStatusType); AppTone kini tinggal alias dari AppStatusType.
+typedef AppTone = AppStatusType;
+const AppTone primaryTone = AppStatusType.primary;
+const AppTone successTone = AppStatusType.success;
+const AppTone warningTone = AppStatusType.warning;
+const AppTone dangerTone = AppStatusType.danger;
+const AppTone neutralTone = AppStatusType.neutral;
 
 /// Warna teks untuk sebuah nada (selaras dengan palet AppColors).
 Color appToneText(AppTone tone) {
@@ -45,15 +53,9 @@ Color appToneSoft(AppTone tone) {
   }
 }
 
-/// Nada untuk status dari backend. Selalu cocok dengan [AppColors.statusColor]
-/// supaya warna chip di kartu dan warna label status tidak pernah berbeda.
-AppTone appToneForStatus(String status) {
-  final c = AppColors.statusColor(status);
-  if (c == AppColors.success) return AppTone.success;
-  if (c == AppColors.warning) return AppTone.warning;
-  if (c == AppColors.danger) return AppTone.danger;
-  return AppTone.neutral;
-}
+/// Nada untuk status dari backend. Sama persis dengan [appStatusTypeOf] supaya
+/// warna chip di kartu dan warna label status tidak pernah berbeda.
+AppTone appToneForStatus(String status) => appStatusTypeOf(status);
 
 /// Kotak bulat berwarna lembut untuk ikon - dipakai di kartu statistik,
 /// tombol akses cepat, ikon menu, dll.

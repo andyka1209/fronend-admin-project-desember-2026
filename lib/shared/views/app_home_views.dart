@@ -29,7 +29,7 @@ class AppDashboardView extends StatelessWidget {
     this.subtitle,
     required this.stats,
     this.charts = const [],
-    this.operationalTitle = 'Operasional kolam',
+    this.operationalTitle = 'Pool operations',
     this.operational = const [],
     this.recentTitle = 'Aktivitas terbaru',
     this.recent = const [],
@@ -114,7 +114,7 @@ class AppDashboardView extends StatelessWidget {
               sliverBox(
                 AppSectionHeader(
                   title: recentTitle,
-                  actionLabel: onSeeAllRecent == null ? null : 'Lihat semua',
+                  actionLabel: onSeeAllRecent == null ? null : 'View all',
                   onAction: onSeeAllRecent,
                 ),
               ),
@@ -231,8 +231,8 @@ class AppHomeView extends StatelessWidget {
             if (recent.isNotEmpty) ...[
               sliverBox(
                 AppSectionHeader(
-                  title: 'Aktivitas terbaru',
-                  actionLabel: onSeeAllRecent == null ? null : 'Lihat semua',
+                  title: 'Recent activity',
+                  actionLabel: onSeeAllRecent == null ? null : 'View all',
                   onAction: onSeeAllRecent,
                 ),
               ),

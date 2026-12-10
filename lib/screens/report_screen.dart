@@ -105,7 +105,7 @@ class _ReportScreenState extends State<ReportScreen> {
         '${Fmt.date(_range.start.toIso8601String())} - ${Fmt.date(_range.end.toIso8601String())}';
 
     return AppReportView(
-      title: 'Laporan pendapatan',
+      title: 'Revenue report',
       subtitle: rangeLabel,
       isLoading: _loading,
       errorMessage: _error,
@@ -115,12 +115,12 @@ class _ReportScreenState extends State<ReportScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            tooltip: 'Pilih rentang tanggal',
+            tooltip: 'Pick date range',
             onPressed: _pickRange,
             icon: const Icon(Icons.date_range_rounded),
           ),
           IconButton(
-            tooltip: 'Salin CSV',
+            tooltip: 'Copy CSV',
             onPressed: _copyCsv,
             icon: const Icon(Icons.copy_rounded),
           ),
@@ -136,13 +136,13 @@ class _ReportScreenState extends State<ReportScreen> {
           ? const []
           : [
               AppStatData(
-                label: 'Total pendapatan',
+                label: 'Total revenue',
                 value: Fmt.rupiah(total),
                 icon: Icons.payments_outlined,
-                caption: '$totalOrders pesanan',
+                caption: '$totalOrders orders',
               ),
               AppStatData(
-                label: 'Rata-rata / periode',
+                label: 'Average / period',
                 value: Fmt.rupiah(average),
                 icon: Icons.trending_up_rounded,
                 tone: AppStatusType.primary,
@@ -155,7 +155,7 @@ class _ReportScreenState extends State<ReportScreen> {
                 tone: AppStatusType.success,
               ),
               AppStatData(
-                label: 'Jumlah periode',
+                label: 'Number of periods',
                 value: '${_rows.length}',
                 icon: Icons.calendar_view_day_rounded,
                 caption: _gran == 'day' ? 'Harian' : 'Bulanan',
@@ -181,19 +181,19 @@ class _ReportScreenState extends State<ReportScreen> {
           : [
               AppInfoData('Periode', rangeLabel),
               AppInfoData('Granularitas', selectedPeriod),
-              AppInfoData('Total pesanan', '$totalOrders'),
+              AppInfoData('Total orders', '$totalOrders'),
               AppInfoData(
                 'Total pendapatan',
                 Fmt.rupiah(total),
                 emphasize: true,
               ),
             ],
-      breakdownTitle: 'Rincian per periode',
+      breakdownTitle: 'Breakdown per period',
       breakdown: [
         for (final r in _rows)
           AppRowData(
             title: r.period,
-            subtitle: '${r.orders} pesanan',
+            subtitle: '${r.orders} orders',
             trailing: Fmt.rupiah(r.revenue),
             icon: Icons.calendar_today_outlined,
           ),

@@ -168,12 +168,12 @@ class AppCatalogView extends StatelessWidget {
     this.onCategorySelected,
     this.searchController,
     this.onSearchChanged,
-    this.searchHint = 'Cari produk...',
+    this.searchHint = 'Search products...',
     this.headerAction,
     this.onAdd,
-    this.addLabel = 'Tambah produk',
-    this.emptyTitle = 'Produk tidak ditemukan',
-    this.emptyMessage = 'Coba ubah kata kunci atau filter kategori.',
+    this.addLabel = 'Add product',
+    this.emptyTitle = 'No products found',
+    this.emptyMessage = 'Try changing the keyword or category filter.',
     this.isLoading = false,
     this.errorMessage,
     this.onRetry,
@@ -305,11 +305,11 @@ class AppCategoryData {
 class AppCategoriesView extends StatelessWidget {
   const AppCategoriesView({
     super.key,
-    this.title = 'Kategori',
+    this.title = 'Categories',
     this.subtitle,
     required this.categories,
     this.onAdd,
-    this.addLabel = 'Tambah kategori',
+    this.addLabel = 'Add category',
     this.isLoading = false,
     this.errorMessage,
     this.onRetry,
@@ -336,7 +336,7 @@ class AppCategoriesView extends StatelessWidget {
         sliverBox(AppErrorState(message: errorMessage!, onRetry: onRetry)),
       ];
     } else if (categories.isEmpty) {
-      body = [sliverBox(const AppEmptyState(title: 'Belum ada kategori'))];
+      body = [sliverBox(const AppEmptyState(title: 'No categories yet'))];
     } else {
       body = [
         SliverGrid(
@@ -477,7 +477,7 @@ class AppCashierView extends StatelessWidget {
     required this.totalText,
     this.extraTotals = const [],
     required this.onCheckout,
-    this.checkoutLabel = 'Proses transaksi',
+    this.checkoutLabel = 'Process transaction',
     this.onClearCart,
     this.isProcessing = false,
     this.isLoading = false,
@@ -595,7 +595,7 @@ class _ProductsPane extends StatelessWidget {
         ),
       ];
     } else if (view.products.isEmpty) {
-      body = [sliverBox(const AppEmptyState(title: 'Produk tidak ditemukan'))];
+      body = [sliverBox(const AppEmptyState(title: 'No products found'))];
     } else {
       body = [
         SliverGrid(
@@ -622,15 +622,15 @@ class _ProductsPane extends StatelessWidget {
             slivers: [
               sliverBox(
                 const AppPageHeader(
-                  title: 'Kasir',
-                  subtitle: 'Pilih produk atau tiket',
+                  title: 'Cashier',
+                  subtitle: 'Pick a product or ticket',
                 ),
               ),
               sliverGap(16),
               sliverBox(
                 AppSearchBar(
                   controller: view.searchController,
-                  hint: 'Cari produk atau tiket...',
+                  hint: 'Search products or tickets...',
                   onChanged: view.onSearchChanged,
                 ),
               ),
@@ -685,7 +685,7 @@ class _CartPanel extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  empty ? 'Belum ada item' : 'Total ${view.totalText}',
+                  empty ? 'No items yet' : 'Total ${view.totalText}',
                   style: const TextStyle(
                     fontSize: 13,
                     color: AppColors.textSecondary,
@@ -707,7 +707,7 @@ class _CartPanel extends StatelessWidget {
                 minimumSize: const Size(88, 44),
                 padding: const EdgeInsets.symmetric(horizontal: 18),
               ),
-              child: const Text('Bayar'),
+              child: const Text('Pay'),
             ),
         ],
       ),
@@ -719,7 +719,7 @@ class _CartPanel extends StatelessWidget {
           padding: EdgeInsets.symmetric(vertical: 32, horizontal: 20),
           child: Center(
             child: Text(
-              'Pilih produk untuk memulai transaksi.',
+              'Select a product to start the transaction.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
             ),
@@ -740,7 +740,7 @@ class _CartPanel extends StatelessWidget {
             _totalRow(e.label, e.value),
           ],
           const SizedBox(height: 10),
-          _totalRow('Total pembayaran', view.totalText, strong: true),
+          _totalRow('Total payment', view.totalText, strong: true),
           const SizedBox(height: 16),
           AppButton(
             label: view.checkoutLabel,

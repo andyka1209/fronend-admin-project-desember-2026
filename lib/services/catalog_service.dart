@@ -79,7 +79,7 @@ class CatalogService {
       if (e.code == 'UPLOAD_NOT_CONFIGURED') {
         throw const ApiException(
           code: 'UPLOAD_NOT_CONFIGURED',
-          message: 'Upload gambar belum aktif di server (Cloudinary belum diisi di .env backend).',
+          message: 'Image upload is not active on the server (Cloudinary not configured in backend .env).',
           statusCode: 503,
         );
       }

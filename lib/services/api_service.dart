@@ -91,12 +91,12 @@ class ApiService {
     } on TimeoutException {
       throw const ApiException(
         code: 'NETWORK_TIMEOUT',
-        message: 'Koneksi timeout. Periksa jaringan lalu coba lagi.',
+        message: 'Connection timed out. Check your network and try again.',
       );
     } on http.ClientException {
       throw const ApiException(
         code: 'NETWORK_ERROR',
-        message: 'Tidak dapat terhubung ke server.',
+        message: 'Unable to connect to the server.',
       );
     }
   }
@@ -115,12 +115,12 @@ class ApiService {
     } on TimeoutException {
       throw const ApiException(
         code: 'NETWORK_TIMEOUT',
-        message: 'Koneksi timeout. Periksa jaringan lalu coba lagi.',
+        message: 'Connection timed out. Check your network and try again.',
       );
     } on http.ClientException {
       throw const ApiException(
         code: 'NETWORK_ERROR',
-        message: 'Tidak dapat terhubung ke server.',
+        message: 'Unable to connect to the server.',
       );
     }
   }
@@ -155,12 +155,12 @@ class ApiService {
     } on TimeoutException {
       throw const ApiException(
         code: 'NETWORK_TIMEOUT',
-        message: 'Koneksi timeout. Periksa jaringan lalu coba lagi.',
+        message: 'Connection timed out. Check your network and try again.',
       );
     } on http.ClientException {
       throw const ApiException(
         code: 'NETWORK_ERROR',
-        message: 'Tidak dapat terhubung ke server.',
+        message: 'Unable to connect to the server.',
       );
     }
   }
@@ -210,7 +210,7 @@ class ApiService {
 
     // ----- Jalur gagal: ambil kode & pesan error dari backend -----
     var code = 'UNKNOWN';
-    var message = 'Terjadi kesalahan. Coba lagi.';
+    var message = 'Something went wrong. Please try again.';
     var fieldErrors = <String, String>{};
 
     if (body is Map<String, dynamic>) {
@@ -258,11 +258,11 @@ class ApiService {
 
   // Beberapa pesan backend berbahasa Inggris, jadi kita ganti ke Indonesia.
   static const _localMessages = {
-    'INVALID_CREDENTIALS': 'Email atau password salah',
-    'ACCOUNT_INACTIVE': 'Akun tidak aktif. Hubungi admin.',
-    'TOKEN_REVOKED': 'Sesi berakhir. Silakan login kembali.',
-    'UNAUTHORIZED': 'Sesi berakhir. Silakan login kembali.',
-    'FORBIDDEN': 'Anda tidak memiliki akses ke aksi ini',
-    'RATE_LIMITED': 'Terlalu banyak percobaan. Coba lagi nanti.',
+    'INVALID_CREDENTIALS': 'Incorrect email or password',
+    'ACCOUNT_INACTIVE': 'Account is inactive. Contact the admin.',
+    'TOKEN_REVOKED': 'Session ended. Please sign in again.',
+    'UNAUTHORIZED': 'Session ended. Please sign in again.',
+    'FORBIDDEN': 'You do not have access to this action',
+    'RATE_LIMITED': 'Too many attempts. Please try again later.',
   };
 }

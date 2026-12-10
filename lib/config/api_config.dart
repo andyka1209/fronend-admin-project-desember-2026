@@ -9,7 +9,14 @@ class ApiConfig {
   // - HP asli (satu WiFi): http://IP_LAPTOP:5000/api
   //   contoh: http://192.168.1.10:5000/api
   // - Chrome / Windows desktop: http://localhost:5000/api
-  static const String baseUrl = 'http://localhost:5000/api';
+  //
+  // Bisa diganti tanpa mengubah kode (dipakai saat build Netlify):
+  //   flutter build web --release --dart-define=API_BASE_URL=https://<backend>/api
+  static const String _override = String.fromEnvironment('API_BASE_URL');
+  static String get baseUrl {
+    if (_override.isNotEmpty) return _override;
+    return 'http://localhost:5000/api';
+  }
 
   // Port tetap untuk Flutter Web di Chrome.
   // Flutter Web memakai port ACAK setiap kali dijalankan, sehingga origin-nya
